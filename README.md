@@ -85,6 +85,20 @@ site/
 | 12.26(토) 15:00 | 앙쥬 이석준 → 김도빈 | " |
 | 12.26(토) 19:00 | 앙쥬 이석준 → 오대석 | " |
 | 12.23(수) 20:00 · 12.24(목) 20:00 | 전관 표시 해제 (캐스팅 스케줄 일반 공개, `../캐스팅스케줄_1223-1224_일반판매.jpg`) | NOL |
+| 11.29(일) 14:00 | 잔느 이서현 → 한수림 (처음 옮길 때의 오류 정정) | NOL 회차별 캐스팅 조회, 2026-12-18 |
+
+### NOL 회차별 캐스팅 조회로 검증하기
+
+NOL 상품 페이지(`https://nol.yanolja.com/ticket/products/26014594`)의 「캐스팅 일정 조회」가 쓰는 API를 그대로 호출하면 회차별 캐스팅을 JSON으로 받을 수 있습니다. 브라우저에서 그 페이지를 연 상태로 콘솔에서 실행합니다(다른 도메인에서는 막힘).
+
+```js
+fetch('/ticket/products/api/casting-schedule?goodsKey=26014594%3A26001149&startDate=2026-11-10&endDate=2027-02-14&minPlayDate=2026-11-10&maxPlayDate=2027-02-14')
+  .then(r => r.json()).then(j => console.log(j.content.map(p => [p.playDate, p.playTime, p.castingList.map(c => c.manName).join(',')].join('|')).join('\n')));
+```
+
+- `casting-min-max?goodsKey=…&type=castingSchedule`의 `maxPlayDate`가 캐스팅이 공개된 마지막 회차입니다(2026-12-18 기준 2027-01-24 → 1.26 이후 일정은 아직 미공개).
+- 지난 회차의 당일 변경(예: 12.5 19:00 알리스 이정화)은 NOL 데이터에 반영되지 않을 수 있으니, 운영자가 직접 확인한 변경은 NOL과 달라도 유지합니다.
+- 2026-12-18 검증: NOL 91회(11.17~1.24) 중 89회 일치, 11.29 14:00은 위와 같이 정정, 12.5 19:00은 운영자 확인값 유지.
 
 ## 좌석 입력
 
